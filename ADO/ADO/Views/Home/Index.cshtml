@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h3>You are on Index Page</h3>
+<br/>
+<br />
+<br />
+<br />
+<center>
+    @using(Html.BeginForm("Index","Home",FormMethod.Post))
+    {
+        @Html.Label("Enter Student No")
+        @Html.TextBox("sn")
+        <br /><br />
+        @Html.Label("Enter Student Name")
+        @Html.TextBox("sm")
+        <br /><br />
+        @Html.Label("Enter DOB")
+        @Html.TextBox("da")
+        <br /><br />
+        @Html.Label("Enter Student Fees")
+        @Html.TextBox("fe")
+        <br /><br />
+        <input type="submit" name="submit" value="Save Data"/>
+        <br/><br/>
+        @ViewBag.msg
+    }
+</center>

@@ -1,0 +1,84 @@
+HomeController.cs
+
+
+using ADO.Models;
+using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
+using Microsoft.Data.SqlClient;
+namespace ADO.Controllers
+{
+    public class HomeController : Controller
+    {
+        SqlConnection db;
+        SqlCommand cm;
+
+        string con = "";
+        string st = "";
+
+        [HttpGet]
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+
+        [HttpPost]
+        public IActionResult Index(IFormCollection fc)
+        {
+            con = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=DatabaseCdac;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+            db = new SqlConnection(con);
+            db.Open();
+            st = "insert into student values(" + fc["sn"] + ",'" + fc["sm"] + "','" + fc["da"] + "'," + fc["fe"] + ")";
+            cm = new SqlCommand(st, db);
+            cm.ExecuteNonQuery();
+            ViewBag.msg = "Record Saved Successfully";
+            return View();
+        }
+    }
+}
+
+
+
+view -> index.cshtml ->
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h3>You are on Index Page</h3>
+<br/>
+<br />
+<br />
+<br />
+<center>
+    @using(Html.BeginForm("Index","Home",FormMethod.Post))
+    {
+        @Html.Label("Enter Student No")
+        @Html.TextBox("sn")
+        <br /><br />
+        @Html.Label("Enter Student Name")
+        @Html.TextBox("sm")
+        <br /><br />
+        @Html.Label("Enter DOB")
+        @Html.TextBox("da")
+        <br /><br />
+        @Html.Label("Enter Student Fees")
+        @Html.TextBox("fe")
+        <br /><br />
+        <input type="submit" name="submit" value="Save Data"/>
+        <br/><br/>
+        @ViewBag.msg
+    }
+</center>
+
+
+
+
+
+
+
+
+
+
+
+

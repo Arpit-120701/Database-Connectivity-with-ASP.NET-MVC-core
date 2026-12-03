@@ -1,0 +1,51 @@
+
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet packages
+*.nupkg
+packages/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Database files
+*.mdf
+*.ldf
+
+# Environment and secrets
+appsettings.Development.json
+secrets.json
+
+# Publish output
+publish/
+artifacts/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test results
+TestResults/
+
+# Coverage reports
+coverage/
